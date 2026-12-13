@@ -1,0 +1,14 @@
+request_id: 20261030-works-intro
+entry_type: beautify_only
+current_stage: completed
+created_at: 2026-10-30T00:20:00
+content_source:
+  type: content_doc_path
+  path: D:/classshare/classshare/docs/作品介绍文档.md
+output_docx_path: D:/classshare/classshare/docs/docx-pipeline/output/20261030-works-intro/stage3/课享CourseShare-作品介绍文档.docx
+output_docx_user_specified: false
+stages:
+  stage1: { status: skipped, reason: 内容已有（用户文档直供），无需创作 }
+  stage2: { status: completed, output: stage2/formatted-作品介绍文档.html }
+  stage3: { status: completed }
+consistency_check: { html_complete: true, images: 5, docx_converted: true }

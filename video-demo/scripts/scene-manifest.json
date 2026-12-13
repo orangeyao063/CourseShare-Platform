@@ -1,0 +1,218 @@
+[
+  {
+    "file_name": "00-title.png",
+    "start": 0,
+    "end": 18,
+    "duration": 18,
+    "kind": "title",
+    "title": "课享 CourseShare",
+    "source": null
+  },
+  {
+    "file_name": "01-context.png",
+    "start": 18,
+    "end": 40,
+    "duration": 22,
+    "kind": "context",
+    "title": "让复习少一些断点",
+    "source": null
+  },
+  {
+    "file_name": "02-home.png",
+    "start": 40,
+    "end": 60,
+    "duration": 20,
+    "kind": "phone",
+    "title": "从熟悉的课程开始",
+    "source": "home.jpg"
+  },
+  {
+    "file_name": "03-search.png",
+    "start": 60,
+    "end": 77,
+    "duration": 17,
+    "kind": "phone",
+    "title": "快速找到目标课程",
+    "source": "course-search.jpg"
+  },
+  {
+    "file_name": "04-course.png",
+    "start": 77,
+    "end": 95,
+    "duration": 18,
+    "kind": "phone",
+    "title": "把资料留在课程里",
+    "source": "course-favorite.jpg"
+  },
+  {
+    "file_name": "05-upload.png",
+    "start": 95,
+    "end": 114,
+    "duration": 19,
+    "kind": "phone",
+    "title": "补充一份复习资料",
+    "source": "upload-ready.jpg"
+  },
+  {
+    "file_name": "06-indexing.png",
+    "start": 114,
+    "end": 131,
+    "duration": 17,
+    "kind": "phone",
+    "title": "上传之后，继续建立索引",
+    "source": "material-indexing.jpg"
+  },
+  {
+    "file_name": "07-indexed.png",
+    "start": 131,
+    "end": 145,
+    "duration": 14,
+    "kind": "phone",
+    "title": "同一份资料，已入库",
+    "source": "material-indexed.jpg"
+  },
+  {
+    "file_name": "08-question.png",
+    "start": 145,
+    "end": 171,
+    "duration": 26,
+    "kind": "phone",
+    "title": "让解释有据可查",
+    "source": "ai-sources.jpg"
+  },
+  {
+    "file_name": "09-grounding.png",
+    "start": 171,
+    "end": 199,
+    "duration": 28,
+    "kind": "phone",
+    "title": "回到原文，核对结论",
+    "source": "ai-sources.jpg"
+  },
+  {
+    "file_name": "10-boundary.png",
+    "start": 199,
+    "end": 225,
+    "duration": 26,
+    "kind": "phone",
+    "title": "区分课程资料与通用知识",
+    "source": "ai-general.jpg"
+  },
+  {
+    "file_name": "11-generate.png",
+    "start": 225,
+    "end": 248,
+    "duration": 23,
+    "kind": "phone",
+    "title": "把理解转成可做的题",
+    "source": "quiz-before.jpg"
+  },
+  {
+    "file_name": "12-correct.png",
+    "start": 248,
+    "end": 267,
+    "duration": 19,
+    "kind": "phone",
+    "title": "作答后，获得即时反馈",
+    "source": "quiz-correct.jpg"
+  },
+  {
+    "file_name": "13-wrong.png",
+    "start": 267,
+    "end": 282,
+    "duration": 15,
+    "kind": "phone",
+    "title": "答错时，看到判断依据",
+    "source": "quiz-wrong.jpg"
+  },
+  {
+    "file_name": "14-notebook.png",
+    "start": 282,
+    "end": 300,
+    "duration": 18,
+    "kind": "phone",
+    "title": "留下可回看的复习线索",
+    "source": "wrong-book.jpg"
+  },
+  {
+    "file_name": "15-image.png",
+    "start": 300,
+    "end": 319,
+    "duration": 19,
+    "kind": "diagram",
+    "title": "课件图片也能成为问题",
+    "source": "../raw/并发占位示意图-demo.png"
+  },
+  {
+    "file_name": "16-vision.png",
+    "start": 319,
+    "end": 345,
+    "duration": 26,
+    "kind": "phone",
+    "title": "从图示中识别关键条件",
+    "source": "vision-result.jpg"
+  },
+  {
+    "file_name": "17-stats.png",
+    "start": 345,
+    "end": 363,
+    "duration": 18,
+    "kind": "desktop",
+    "title": "管理端：看见资料与用户",
+    "source": "admin-stats.jpg"
+  },
+  {
+    "file_name": "18-materials.png",
+    "start": 363,
+    "end": 383,
+    "duration": 20,
+    "kind": "desktop",
+    "title": "按课程筛选，核对同一份资料",
+    "source": "admin-materials.jpg"
+  },
+  {
+    "file_name": "19-reports.png",
+    "start": 383,
+    "end": 395,
+    "duration": 12,
+    "kind": "desktop",
+    "title": "内容问题有独立处理入口",
+    "source": "admin-reports.jpg"
+  },
+  {
+    "file_name": "20-courses.png",
+    "start": 395,
+    "end": 405,
+    "duration": 10,
+    "kind": "desktop",
+    "title": "正式课程由后台维护",
+    "source": "admin-courses.jpg"
+  },
+  {
+    "file_name": "21-architecture.png",
+    "start": 405,
+    "end": 429,
+    "duration": 24,
+    "kind": "architecture",
+    "title": "业务与 AI 分层协作",
+    "source": null
+  },
+  {
+    "file_name": "22-pipeline.png",
+    "start": 429,
+    "end": 450,
+    "duration": 21,
+    "kind": "pipeline",
+    "title": "AI 输出连接真实学习操作",
+    "source": null
+  },
+  {
+    "file_name": "23-end.png",
+    "start": 450,
+    "end": 470,
+    "duration": 20,
+    "kind": "end",
+    "title": "让资料成为学习的起点",
+    "source": null
+  }
+]

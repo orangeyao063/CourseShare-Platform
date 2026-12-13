@@ -1,0 +1,47 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2020", "DOM"],
+    "strict": true,
+    "allowJs": true,
+    "checkJs": false,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "allowUnreachableCode": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./*"]
+    },
+    "types": ["@dcloudio/types", "vite/client"],
+    "noEmit": true
+  },
+  "include": [
+    "utils/**/*.ts",
+    "api/**/*.ts",
+    "types/**/*.d.ts",
+    "components/**/*.vue",
+    "pages/favorites/favorites.vue",
+    "pages/teacher-auth/teacher-auth.vue",
+    "pages/mine/mine.vue",
+    "pages/countdown/countdown.vue",
+    "pages/index/index.vue",
+    "pages/discussion-detail/discussion-detail.vue",
+    "pages/upload/upload.vue",
+    "pages/course/courseDetail.vue",
+    "pages/school-import/school-import.vue",
+    "pages/discover/discover.vue",
+    "pages/my-reports/my-reports.vue",
+    "pages/feedback/feedback.vue",
+    "pages/wrong-book/wrong-book.vue",
+    "pages/records/records.vue",
+    "pages/welcome/welcome.vue",
+    "pages/profile-edit/profile-edit.vue",
+    "pages/course/course.vue",
+    "pages/ai/chat.vue"
+  ],
+  "exclude": ["node_modules", "dist", "unpackage"]
+}

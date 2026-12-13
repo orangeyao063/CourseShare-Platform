@@ -1,0 +1,42 @@
+{
+  "name": "courseshare-uniapp",
+  "version": "0.1.0",
+  "description": "课享用户端（UniApp H5 运行配置）",
+  "scripts": {
+    "dev:h5": "cross-env UNI_INPUT_DIR=. uni",
+    "build:h5": "cross-env UNI_INPUT_DIR=. uni build && node scripts/copy-static.mjs",
+    "lint": "eslint utils api components --ext .js,.ts,.vue --max-warnings 0",
+    "format": "prettier --write \"{api,utils}/**/*.{js,ts}\"",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "info": "uni info"
+  },
+  "dependencies": {
+    "@dcloudio/uni-app": "3.0.0-alpha-5030220261016001",
+    "@dcloudio/uni-app-plus": "3.0.0-alpha-5030220261016001",
+    "@dcloudio/uni-components": "3.0.0-alpha-5030220261016001",
+    "@dcloudio/uni-h5": "3.0.0-alpha-5030220261016001",
+    "@vue/runtime-core": "3.4.21",
+    "@vue/shared": "3.4.21",
+    "katex": "^0.19.1",
+    "marked": "^18.1.2",
+    "vue": "3.4.21",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@dcloudio/types": "3.4.31",
+    "@dcloudio/uni-automator": "3.0.0-alpha-5030220261016001",
+    "@dcloudio/uni-cli-shared": "3.0.0-alpha-5030220261016001",
+    "@dcloudio/uni-stacktracey": "3.0.0-alpha-5030220261016001",
+    "@dcloudio/vite-plugin-uni": "3.0.0-alpha-5030220261016001",
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "cross-env": "^10.1.0",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.2",
+    "eslint-plugin-vue": "^9.33.0",
+    "prettier": "^3.9.10",
+    "typescript": "^5.9.3",
+    "vite": "5.2.8",
+    "vue-tsc": "^2.2.12"
+  }
+}

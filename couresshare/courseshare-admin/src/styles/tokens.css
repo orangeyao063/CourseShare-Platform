@@ -1,0 +1,127 @@
+/* CourseShare 管理端 · 设计令牌层
+ *
+ * 与用户端（小程序 courseshare/styles/tokens.wxss）逐值对齐：
+ *   米白分组底 / 暖白卡片 / 鼠尾草填充 / 暖灰描边
+ *   暖墨主文字 / 松针正文 / 暖灰次要文字
+ *   墨绿品牌色（填充与文字同值）/ 麦金点缀
+ *
+ * 风格三原则（对齐用户端 editorial.wxss）：
+ *   1. 纯扁平：没有渐变、没有投影。层次只靠「分组底 vs 卡片底 vs 填充色」的明度差建立；
+ *   2. 分隔线一律 1px 实色（--cs-border），不用隔行变色；
+ *   3. 颜色只在本文件定义一次，组件只引变量，不写死色值。
+ *
+ * 深色主题与用户端一致，跟随系统 prefers-color-scheme 自动切换。
+ * 注意：--cs-brand-fill（填充）与 --cs-brand-text（文字）在深色下必须拆成两级，
+ * 填充要够亮才能与暗底区分，文字要更亮才够对比度，两者不可混用同一个值。
+ *
+ * rpx → px：1rpx = 0.5px（用户端设计稿宽 750rpx 对应 375px），
+ * 所以用户端的 20rpx / 24rpx / 28rpx / 18rpx 圆角 = 10px / 12px / 14px / 9px。
+ */
+
+:root {
+  /* ── 基色（与用户端 tokens.wxss 浅色块一一对应） ── */
+  --cs-page-bg: #F5F0E6;        /* 分组背景 */
+  --cs-surface: #FFFAF0;        /* 卡片 / 面板 */
+  --cs-fill: #E9EEE7;           /* 输入框 / 次级填充 / 图标块 */
+  --cs-border: #CFC5B4;         /* 分隔线 / 描边 */
+
+  --cs-label: #17231D;          /* 主文字 */
+  --cs-body: #445149;           /* 正文中间调 */
+  --cs-label-2: #68746D;        /* 次要文字 */
+
+  --cs-brand-fill: #173F35;     /* 品牌填充（按钮 / 选中态） */
+  --cs-brand-text: #173F35;     /* 品牌文字（标题 / 强调） */
+  --cs-brand-soft: #4E745F;     /* 品牌中间绿 */
+  --cs-on-brand: #FFFAF0;       /* 品牌底上的文字 */
+
+  --cs-accent: #D0A93F;         /* 麦金点缀 */
+  --cs-accent-text: #8C6D18;    /* 麦金文字 */
+
+  --cs-danger: #A84F45;         /* 危险红 */
+  --cs-danger-soft: #F8E9E6;    /* 危险红柔底 */
+
+  --cs-scrim: rgba(23, 35, 29, .42);
+
+  /* ── 派生色（用户端没有对应项，由上面基色推出，深色下同样收敛） ── */
+  --cs-brand-fill-hover: #12332A;            /* 品牌按钮悬停：比填充再深一档 */
+  --cs-fill-hover: #DFE6DE;                  /* 次级按钮悬停：比填充再深一档 */
+  --cs-accent-soft: #F5F0D8;                 /* 麦金柔底（警告按钮） */
+  --cs-accent-soft-hover: #EFE4C0;
+  --cs-danger-soft-hover: #EFD6D1;
+  --cs-ok-soft: rgba(78, 116, 95, .14);      /* 成功徽标柔底 */
+
+  --cs-surface-blur: rgba(255, 250, 240, .86); /* 顶栏毛玻璃底 */
+  --cs-switch-knob: #FFFFFF;                   /* 开关滑块 */
+  --cs-scroll-thumb: rgba(23, 35, 29, .18);
+  --cs-scroll-thumb-hover: rgba(23, 35, 29, .30);
+
+  /* ── 阴影与微质感令牌 ── */
+  --cs-shadow-xs: 0 1px 2px rgba(23, 35, 29, 0.04);
+  --cs-shadow-sm: 0 2px 6px -1px rgba(23, 35, 29, 0.06), 0 1px 3px rgba(23, 35, 29, 0.03);
+  --cs-shadow-card: 0 4px 16px -2px rgba(23, 35, 29, 0.05), 0 1px 3px rgba(23, 35, 29, 0.03);
+  --cs-shadow-card-hover: 0 8px 24px -4px rgba(23, 35, 29, 0.08), 0 2px 6px rgba(23, 35, 29, 0.03);
+  --cs-shadow-modal: 0 20px 48px -8px rgba(23, 35, 29, 0.20), 0 4px 12px rgba(23, 35, 29, 0.05);
+  --cs-shadow-brand: 0 6px 18px -2px rgba(23, 63, 53, 0.28);
+  --cs-border-card: rgba(207, 197, 180, 0.55);
+  --cs-border-subtle: rgba(207, 197, 180, 0.35);
+  --cs-brand-fill-gradient: linear-gradient(135deg, #173F35 0%, #1e4d41 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cs-page-bg: #16211C;
+    --cs-surface: #1E2A24;
+    --cs-fill: #26332C;
+    --cs-border: #3A4A42;
+
+    --cs-label: #F2EFE7;
+    --cs-body: #C4CFC8;
+    --cs-label-2: #9BA9A2;
+
+    --cs-brand-fill: #2E6B58;
+    --cs-brand-text: #7FBFA5;
+    --cs-brand-soft: #5E9B84;
+    --cs-on-brand: #F2EFE7;
+
+    --cs-accent: #E0BE63;
+    --cs-accent-text: #E0BE63;
+
+    --cs-danger: #D98A7D;
+    --cs-danger-soft: #3A2724;
+
+    --cs-scrim: rgba(0, 0, 0, .6);
+
+    --cs-brand-fill-hover: #357A64;
+    --cs-fill-hover: #2D3B33;
+    --cs-accent-soft: #3A3524;
+    --cs-accent-soft-hover: #45402B;
+    --cs-danger-soft-hover: #462E2A;
+    --cs-ok-soft: rgba(94, 155, 132, .18);
+
+    --cs-surface-blur: rgba(30, 42, 36, .86);
+    --cs-switch-knob: #F2EFE7;
+    --cs-scroll-thumb: rgba(242, 239, 231, .18);
+    --cs-scroll-thumb-hover: rgba(242, 239, 231, .30);
+
+    --cs-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.2);
+    --cs-shadow-sm: 0 2px 6px -1px rgba(0, 0, 0, 0.3);
+    --cs-shadow-card: 0 4px 16px -2px rgba(0, 0, 0, 0.35);
+    --cs-shadow-card-hover: 0 8px 24px -4px rgba(0, 0, 0, 0.45);
+    --cs-shadow-modal: 0 20px 48px -8px rgba(0, 0, 0, 0.55);
+    --cs-shadow-brand: 0 6px 18px -2px rgba(46, 107, 88, 0.4);
+    --cs-border-card: rgba(58, 74, 66, 0.85);
+    --cs-border-subtle: rgba(58, 74, 66, 0.5);
+    --cs-brand-fill-gradient: linear-gradient(135deg, #2E6B58 0%, #3a7d69 100%);
+  }
+}
+
+/* ── 与主题无关的布局/圆角令牌 ── */
+:root {
+  --sidebar-w: 232px;
+
+  --cs-radius: 10px;        /* 卡片 / 输入框 / 内容块（用户端 20rpx） */
+  --cs-radius-sm: 12px;     /* 按钮（用户端 24rpx） */
+  --cs-radius-lg: 14px;     /* 弹窗 / 图层卡片（用户端 28rpx） */
+  --cs-radius-mark: 9px;    /* 图标块 / 头像（用户端 18rpx） */
+  --cs-radius-pill: 999px;  /* 标签 / 芯片（用户端 999rpx） */
+}

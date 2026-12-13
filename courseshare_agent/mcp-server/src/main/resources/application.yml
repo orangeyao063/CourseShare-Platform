@@ -1,0 +1,26 @@
+server:
+  address: 127.0.0.1
+  port: 9099
+
+spring:
+  application:
+    name: ragent-mcp-server
+
+ragent:
+  bit:
+    datasource:
+      url: jdbc:postgresql://127.0.0.1:5432/ragent_bit?client_encoding=UTF8
+      username: postgres
+      password: postgres
+    pending-order:
+      timeout: 5m
+      scan-interval: 1m
+
+# 本地文件工具的访问围栏，多个根目录用英文逗号分隔
+# 留空 = 自动放开到「用户家目录 + 本机所有盘符」，系统目录（Windows/Program Files/AppData 等）另由黑名单挡住
+# 需要收紧时用环境变量 MCP_FILE_ROOTS 指定，例如 MCP_FILE_ROOTS=D:/idea1,D:/work
+mcp:
+  file:
+    allowed-roots: ${MCP_FILE_ROOTS:}
+    max-read-bytes: 1048576
+    max-search-results: 50

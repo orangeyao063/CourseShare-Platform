@@ -1,0 +1,104 @@
+name: courseshare-agent
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ragent
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "${SPRING_DATASOURCE_PASSWORD:?Set the PostgreSQL password}"
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - type: bind
+        source: ./resources/database
+        target: /opt/courseshare-db
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d ragent"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:latest
+    restart: unless-stopped
+    environment:
+      REDISCLI_AUTH: "${SPRING_DATA_REDIS_PASSWORD:?Set the Redis password}"
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${SPRING_DATA_REDIS_PASSWORD:?Set the Redis password}"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -qx PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  rustfs:
+    image: rustfs/rustfs:1.0.0-alpha.72
+    restart: unless-stopped
+    environment:
+      RUSTFS_ACCESS_KEY: "${RAG_STORAGE_S3_ACCESSKEY:?Set the RustFS access key}"
+      RUSTFS_SECRET_KEY: "${RAG_STORAGE_S3_SECRETKEY:?Set the RustFS secret key}"
+      RUSTFS_VOLUMES: /data
+      RUSTFS_OBS_LOG_DIRECTORY: /logs
+      RUSTFS_ADDRESS: ":9000"
+      RUSTFS_CONSOLE_ENABLE: "false"
+    ports:
+      - "127.0.0.1:9000:9000"
+    volumes:
+      - rustfs-data:/data
+      - rustfs-logs:/logs
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9000/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  rocketmq-namesrv:
+    image: apache/rocketmq:5.1.0
+    restart: unless-stopped
+    user: "0:0"
+    command: sh mqnamesrv
+    environment:
+      JAVA_OPT_EXT: "-Xms256m -Xmx256m -Xmn128m"
+    ports:
+      - "127.0.0.1:9876:9876"
+    volumes:
+      - rocketmq-logs:/home/rocketmq/logs
+
+  rocketmq-broker:
+    image: apache/rocketmq:5.1.0
+    restart: unless-stopped
+    user: "0:0"
+    depends_on:
+      - rocketmq-namesrv
+    command: sh mqbroker -n rocketmq-namesrv:9876 -c /home/rocketmq/broker.conf
+    environment:
+      JAVA_OPT_EXT: "-Xms512m -Xmx512m -Xmn256m -XX:-UseContainerSupport"
+    ports:
+      - "127.0.0.1:10909:10909"
+      - "127.0.0.1:10911:10911"
+    volumes:
+      - type: bind
+        source: ./deploy/rocketmq-broker.conf
+        target: /home/rocketmq/broker.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - rocketmq-data:/home/rocketmq/store
+      - rocketmq-logs:/home/rocketmq/logs
+
+volumes:
+  postgres-data:
+  redis-data:
+  rustfs-data:
+  rustfs-logs:
+  rocketmq-data:
+  rocketmq-logs:

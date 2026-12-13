@@ -1,0 +1,70 @@
+server:
+  port: 8080
+
+spring:
+  # 本地私密凭据从仓库根/后端目录的 .env 读取（properties 格式，已被 .gitignore 忽略）。
+  # 参照 .env.example 复制一份 .env 并填入真实值即可，公开仓库中不出现任何真实密钥。
+  config:
+    import: "optional:file:.env[.properties],optional:file:./courseshare-backend/.env[.properties]"
+  datasource:
+    # 本地默认值可直接跑；生产环境用环境变量覆盖（见 courseshare-backend/DEPLOY.md）：
+    #   COURSESHARE_DB_URL / COURSESHARE_DB_USER / COURSESHARE_DB_PASSWORD
+    url: "${COURSESHARE_DB_URL:jdbc:mysql://localhost:3306/courseshare?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai}"
+    username: "${COURSESHARE_DB_USER:root}"
+    password: "${COURSESHARE_DB_PASSWORD:123456}"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update        # 表结构以 schema.sql 为准，生产用 validate
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+  jackson:
+    default-property-inclusion: non_null
+  servlet:
+    multipart:
+      # 资料单份上限 50MB（与前端校验一致）
+      max-file-size: 50MB
+      max-request-size: 60MB
+
+courseshare:
+  # AI 学习助手：由后端代理调用 AI 能力层，前端只认课享自己的 JWT
+  ai:
+    enabled: "${COURSESHARE_AI_ENABLED:false}"
+    # AI 能力层地址（含 context-path）
+    ragent-base-url: "${RAGENT_BASE_URL:http://127.0.0.1:9090/api/ragent}"
+    # 服务间共享密钥，必须与 AI 侧 ragent.open-api.app-key 完全一致
+    app-key: "${RAGENT_OPEN_API_KEY:}"
+  upload:
+    # 上传文件落盘目录；生产可用环境变量 COURSESHARE_UPLOAD_DIR 指向持久化目录
+    dir: "${COURSESHARE_UPLOAD_DIR:./uploads}"
+  jwt:
+    # 必须用环境变量在生产环境注入一个足够长且随机的值，否则 token 可被伪造。
+    #   COURSESHARE_JWT_SECRET=一段至少32位的随机串
+    secret: "${COURSESHARE_JWT_SECRET:}"
+    expiration-ms: 43200000     # 12h，与原管理员令牌过期一致
+
+  oauth:
+    # 河南农业大学统一授权（协议规范见 ../HENAU_OAUTH.md）
+    # 出于安全考虑，仓库中不再保存任何真实 AppSecret（赛题要求：密钥不得进公开仓库）。
+    # 本地开发：复制 .env.example 为 .env，填入 COURSESHARE_HENAU_APP_SECRET 即可。
+    # 环境变量：COURSESHARE_HENAU_APP_ID / COURSESHARE_HENAU_APP_SECRET
+    #           COURSESHARE_HENAU_REDIRECT_URI / COURSESHARE_HENAU_BASE_URL
+    enabled: true
+    base-url: "${COURSESHARE_HENAU_BASE_URL:https://oauth.henau.edu.cn}"
+    app-id: "${COURSESHARE_HENAU_APP_ID:}"
+    app-secret: "${COURSESHARE_HENAU_APP_SECRET:}"
+    # 学校已分配的生产回调地址（2026-10-26 确认），已登记在授权方白名单。
+    # 本地 dev 联调时用环境变量覆盖：COURSESHARE_HENAU_REDIRECT_URI=http://localhost:5173/api/auth/henau/callback
+    # 注意：该值与授权方登记的一字不能差（协议 / 域名 / 端口 / 路径）。
+    redirect-uri: "${COURSESHARE_HENAU_REDIRECT_URI:https://courseshare.henau.edu.cn/api/auth/henau/callback}"
+    code-max-age-seconds: 300      # state / code 有效期（与文档 AUTH_OAUTH_CODE_MAX_AGE_SECONDS 一致）
+    ticket-max-age-seconds: 120    # 一次性登录票据有效期
+    # 前端站点基础地址：本地为 Vite 的 /h5/，生产为同站 /h5/
+    frontend-base: "${COURSESHARE_FRONTEND_BASE:/h5/}"
+    frontend-landing: "/pages/welcome/welcome"
+    append-henau-fragment: false   # APP_INTERNAL 是否追加 #henau_redirect
+    verify-access-token: false     # 是否调用可选的 3.4 校验接口（errcode == 0）
+    connect-timeout-ms: 5000
+    read-timeout-ms: 8000

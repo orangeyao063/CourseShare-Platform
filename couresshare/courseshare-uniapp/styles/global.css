@@ -1,0 +1,136 @@
+/* CourseShare 全局基础样式（对应小程序 app.wxss）
+ * 提供 page 兜底、button 重置、以及少量全局工具类。
+ * 设计令牌由 tokens.css 提供，编辑部语义类由 editorial.css 提供。
+ */
+
+page {
+  min-height: 100%;
+  background: var(--cs-page-bg, #F6F3EC);
+  color: var(--cs-label, #16241D);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-size: 28rpx;
+  -webkit-font-smoothing: antialiased;
+}
+
+view,
+text,
+button,
+input,
+textarea,
+image,
+scroll-view,
+navigator {
+  box-sizing: border-box;
+}
+
+button {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border-radius: 24rpx;
+  background: transparent;
+  font-size: inherit;
+  line-height: normal;
+}
+
+button[disabled],
+button[loading] {
+  opacity: .56;
+}
+
+button::after {
+  border: 0;
+}
+
+.page-shell {
+  min-height: 100vh;
+  padding: 32rpx;
+}
+
+.surface {
+  border: 1rpx solid var(--cs-border-card, rgba(23, 63, 53, .06));
+  border-radius: 24rpx;
+  background: var(--cs-surface);
+  box-shadow: var(--cs-shadow-sm, 0 2px 8px rgba(23, 63, 53, .05));
+  transition: box-shadow var(--cs-transition-normal, 280ms cubic-bezier(.22,.61,.36,1)),
+              transform var(--cs-transition-normal, 280ms cubic-bezier(.22,.61,.36,1));
+}
+
+.primary-button {
+  display: flex;
+  height: 96rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24rpx;
+  background: var(--cs-brand-fill-gradient, var(--cs-brand-fill));
+  color: var(--cs-on-brand);
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  box-shadow: var(--cs-shadow-brand, 0 4px 14px rgba(23, 63, 53, .20));
+  transition: transform var(--cs-transition-fast, 180ms ease),
+              box-shadow var(--cs-transition-fast, 180ms ease),
+              opacity var(--cs-transition-fast, 180ms ease);
+}
+
+.primary-button:active {
+  transform: scale(.98);
+  box-shadow: var(--cs-shadow-xs, 0 1px 3px rgba(23, 63, 53, .10));
+  opacity: .95;
+}
+
+.primary-button[disabled] {
+  background: var(--cs-label-2);
+  color: var(--cs-on-brand);
+  opacity: .56;
+  box-shadow: none;
+}
+
+.muted { color: var(--cs-label-2); }
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--cs-fill);
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, .35) 40%,
+    rgba(255, 255, 255, .35) 60%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+
+@media (prefers-color-scheme: dark) {
+  .skeleton::after {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, .08) 40%,
+      rgba(255, 255, 255, .08) 60%,
+      transparent 100%
+    );
+  }
+}
+
+/* uni-app H5 的 picker 弹层默认 z-index:999，会被页面里 z-index≥1000 的自定义弹窗
+   （如「添加考试」遮罩）压在下面，表现为「点了日期/时间看不到」。 */
+.uni-picker-container {
+  z-index: 2000 !important;
+}

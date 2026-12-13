@@ -1,0 +1,38 @@
+# Local environment, credentials, and editor state
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.jks
+*.keystore
+.idea/
+.vscode/
+.claude/
+.workbuddy/
+.workbuddy-ai/
+.DS_Store
+Thumbs.db
+local.properties
+
+# Dependencies, caches, and generated output
+node_modules/
+.gradle/
+.vite/
+*.log
+/courseshare-app/build/
+/courseshare-app/app/build/
+/courseshare-app/.cxx/
+/courseshare-app/app/.cxx/
+
+# Local archives and deployment packages
+/*.zip
+/*.tar
+/*.tar.gz
+/courseshare-android-site/*.tar.gz
+/课享提交材料/*.zip
+
+# Final video exports and original recordings
+/video-demo/final/
+/video-demo/raw/*.mp4

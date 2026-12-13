@@ -1,0 +1,13 @@
+# 生成的学习包属于本地数据，不进版本库
+data/packs/*.json
+!data/packs/.gitkeep
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# 临时文件
+*.tmp
+*.log

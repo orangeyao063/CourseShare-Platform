@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>课享 CourseShare · 作品介绍文档</title>
+<style>
+  @page { size: A4; margin: 22mm 20mm; }
+  body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11.5pt; color: #26261F; line-height: 1.75; margin: 0; }
+  .cover { text-align: center; padding: 120pt 0 80pt; page-break-after: always; }
+  .cover .comp { font-size: 13pt; letter-spacing: 4px; color: #8B887B; }
+  .cover h1 { font-family: "Songti SC", "SimSun", serif; font-size: 30pt; color: #173F35; margin: 24pt 0 8pt; }
+  .cover .sub { font-size: 15pt; color: #4E745F; margin-bottom: 40pt; }
+  .cover .meta { font-size: 12pt; color: #5F5E5A; line-height: 2; }
+  .cover .rule { width: 180px; height: 2px; background: #173F35; margin: 28pt auto; }
+  h2 { font-family: "Songti SC", "SimSun", serif; font-size: 17pt; color: #173F35; border-left: 5px solid #173F35; padding-left: 10px; margin: 26pt 0 10pt; page-break-after: avoid; }
+  h3 { font-size: 13pt; color: #173F35; margin: 16pt 0 8pt; page-break-after: avoid; }
+  p { margin: 6pt 0; text-align: justify; }
+  table { border-collapse: collapse; width: 100%; margin: 10pt 0; font-size: 10.5pt; page-break-inside: avoid; }
+  th, td { border: 0.75pt solid #C9C6BA; padding: 6pt 9pt; text-align: left; vertical-align: top; }
+  th { background: #EFF2EC; color: #173F35; }
+  pre { background: #F4F2E9; border: 0.75pt solid #DDD9C9; border-radius: 4pt; padding: 10pt 12pt; font-family: Consolas, monospace; font-size: 9.5pt; line-height: 1.5; white-space: pre-wrap; page-break-inside: avoid; }
+  code { font-family: Consolas, monospace; background: #F4F2E9; padding: 1pt 4pt; border-radius: 3pt; font-size: 10pt; }
+  figure { margin: 12pt auto; text-align: center; page-break-inside: avoid; }
+  figure img { max-width: 62%; border: 0.75pt solid #C9C6BA; border-radius: 6pt; }
+  figcaption { font-size: 9.5pt; color: #8B887B; margin-top: 5pt; }
+  .two-col { display: flex; gap: 12pt; justify-content: center; page-break-inside: avoid; margin: 12pt 0; }
+  .two-col figure { flex: 1; margin: 0; }
+  .two-col figure img { max-width: 100%; }
+  ul, ol { margin: 6pt 0; padding-left: 22pt; }
+  li { margin: 3pt 0; }
+  .highlight { background: #EFF2EC; border-left: 4px solid #173F35; padding: 9pt 12pt; margin: 10pt 0; page-break-inside: avoid; }
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="comp">全国计算机应用能力与数字素养大赛 · 第九届传智杯<br>AIWEB 网页开发挑战赛 · 作品介绍文档</div>
+  <div class="rule"></div>
+  <h1>课享 CourseShare</h1>
+  <div class="sub">面向课程资料的 AI 学习助手</div>
+  <div class="meta">
+    参赛队伍：我要夺回属于我的一切（河南农业大学）<br>
+    队员：焦宇飞（队长）· 郭军瑶 · 姚翔宇　指导教师：唐琦 · 王曼曼<br>
+    作品形态：Web 应用（H5 / 桌面浏览器）<br>
+    开源地址：https://gitee.com/levin_jiaoyufei/couresshare<br>
+    技术栈：uni-app Vue 3 · Spring Boot · RAG · Agent · 多模态视觉问答
+  </div>
+</div>
+
+<h2>一、项目描述与使用方式</h2>
+
+<h3>1.1 一句话说明</h3>
+<p>课享是一个把「课程资料 → 智能问答 → 拍照问课件 → 针对性练习」串成闭环的 AI 学习平台。学生在自己学校的课程下上传或浏览课件，可以直接向 AI 提问，答案严格基于这门课的资料并标注出处；拍照上传课件页面即可针对性提问；也可以让 AI 就这门课出练习题，生成的不是一段文字，而是可以点选作答、即时判分的答题卡。</p>
+
+<h3>1.2 解决的现实问题</h3>
+<p>高校学生复习时经常卡在四个断点上：</p>
+<ol>
+  <li><b>资料在，但找不到</b> —— 老师上传了几十份课件，想问「第三章那个算法怎么算」，只能自己一页页翻；</li>
+  <li><b>找到了，但看不懂</b> —— 细节存疑，没人可问，老师不可能 24 小时答疑；</li>
+  <li><b>课件拍下来了，还是看不懂</b> —— 拍了老师的板书/投影，回家仍要自己啃；</li>
+  <li><b>看懂了，但没练</b> —— 光看不动手，考前才发现没掌握。</li>
+</ol>
+<p>市面上的工具各解决一段：网盘解决存储、搜索引擎解决通用知识、题库 App 的内容与本校课程无关。课享把这几段接在同一个界面里，并且<b>全部锚定在这门课自己的资料上</b>。</p>
+
+<h3>1.3 使用方式</h3>
+<p><b>学生端</b></p>
+<ol>
+  <li>注册登录 → 首页浏览课程，或从「我的课表」导入本学期课程；</li>
+  <li>在首页<b>顶部下拉</b>，直接唤出 AI 助教（也可从课程详情页「问问 AI 助教」进入）；</li>
+  <li>右上角课程胶囊可<b>就地切换课程</b>（底部弹层选择，无需跳页）；</li>
+  <li>文字提问：回答逐字流式生成，下方标注出处（资料名 · 第几段）；</li>
+  <li><b>拍照问课件</b>：点输入栏相机按钮选一张课件照片 → 输入问题 → AI 结合图片内容与本课资料作答；</li>
+  <li><b>出题</b>：直接发指令（如「出 5 道判断题」「给我生成一份题目文档」）——约 20~60 秒后插入可点选作答、即时判分的答题卡；指令提到「文档」时，生成后自动下载题目文档（题目页 + 答案页）；</li>
+  <li>对话<b>按课程自动保留</b>，下次进入接着上次的聊；也可一键清空开始新会话；</li>
+  <li>「我的」页可查看 <b>AI 记住的我</b>（长期记忆），支持单条忘记 / 一键清空。</li>
+</ol>
+<p><b>教师端</b>：建课、上传课件（PDF / Word / PPT / Markdown / 图片），上传后自动解析、切块、向量化，无需手动触发，并可查看每份资料的处理状态与切块数。</p>
+
+<h2>二、项目亮点</h2>
+
+<h3>亮点 1：课程级知识隔离 —— 只答这门课</h3>
+<p>一门课对应一个独立的向量知识库。问「二叉树的性质」时，如果当前课程是数据库，AI 会明确回答「<b>这部分资料里没有相关说明</b>」，而不会拿别的课的资料糊弄。这一点是刻意设计的：常见做法是全库检索后靠提示词约束「只回答相关的」，实际效果是串课。课程隔离从检索层就做掉，比事后过滤可靠。</p>
+
+<h3>亮点 2：可信度分级的回答 —— 什么时候在编，用户看得见</h3>
+<table>
+  <tr><th>情况</th><th>界面表现</th></tr>
+  <tr><td>资料明确写了</td><td>正常回答 + 出处标注</td></tr>
+  <tr><td>资料只覆盖一部分</td><td>答已知部分 + 明确说「剩下这部分资料里没有」</td></tr>
+  <tr><td>资料完全没命中</td><td>明确标注「以下为通用知识，非本课资料内容」</td></tr>
+</table>
+<p>出题同理：没用到课程资料的题，答题卡顶部会标「<b>通用练习 · 未使用课程资料</b>」，导出文档头部同样声明。学生拿到一份题会默认它来自课件——不标注，考到和老师讲的不一样，就是产品的错。</p>
+
+<h3>亮点 3：生成式 UI —— 出题结果即可作答的组件</h3>
+<p>多数 AI 应用让模型返回一段 Markdown 就结束了。课享把结构化结果渲染成交互组件：模型返回 JSON → 程序规范化（答案与选项对齐、选项洗牌）→ 前端渲染答题卡 → 点选项即时判分、解析展开、可导出文档。用户拿到的是「能做的题」，不是「能读的文本」。</p>
+
+<h3>亮点 4：拍照问课件 —— 多模态落到真实学习场景</h3>
+<p>老师在投影上写了个推导、同学把板书拍了下来——把照片发进对话框，视觉模型（qwen3-vl-plus）先"看懂"图片，再与本课资料交叉作答。回答延续同一套可信度原则：图里读出来的直接讲，需要课程资料佐证的标注出处，资料与图片都没覆盖的明说不知道。</p>
+
+<h3>亮点 5：AI 记忆 —— 它真的记得你</h3>
+<p>Agent 会在对话中自动沉淀「关于你」的长期记忆（专业、备考目标、薄弱点、学习偏好），下次对话结合记忆作答；「我的」页把记忆摊开给用户看：每条可单独忘记、可一键清空——可看、可控，AI 个性化才谈得上信任。</p>
+
+<h3>亮点 6：答案永远带出处</h3>
+<p>回答里的每个结论都标注来源（资料名 · 第几段）。这不是模型自由发挥——检索结果带上每段资料的真实来源，生成时作为约束传入。</p>
+
+<h2 class="page-break">三、AI 相关技术使用情况</h2>
+
+<h3>3.1 整体架构</h3>
+<pre>前端（uni-app / Vue 3，H5）
+   ↓ JWT
+业务后端（Spring Boot + MySQL）—— 课程 / 资料 / 用户 / 讨论 / 课表
+   ↓ 服务间 AppKey
+AI 能力层（Spring Boot + PostgreSQL/PGVector）
+   ├ RAG 管线：查询重写 → 意图识别 → 多路召回 → 精排 → 阈值闸门 → 带引用生成
+   ├ Agent 编排（ReAct）：工具调用（检索 / 出题 / 长期记忆 / 技能加载）
+   ├ 多模态：vision-chat（图片 + 问题 + 课程资料混合问答）
+   └ 题库：套卷 / 题目 / 归属隔离
+   ↓
+阿里云百炼（qwen-plus 对话与出题、qwen3-vl-plus 视觉、text-embedding-v4 向量）</pre>
+
+<h3>3.2 RAG 管线</h3>
+<pre>用户提问
+  → 查询重写（多轮对话里的「它」消解成具体对象）
+  → 意图识别（资料检索 / 出题 / 闲聊 / 超范围）
+  → 多路召回（向量 + 关键词，各取前 N）
+  → 交叉编码器精排（过滤弱相关）
+  → 阈值闸门（整批最高分低于阈值则判定「资料没有」）
+  → 带引用生成</pre>
+<p><b>三个关键取舍</b>：</p>
+<ol>
+  <li><b>阈值不是拍脑袋定的</b>：实测无关问题最高分仍能到 0.45，所以闸门设在 0.45，低于即整批丢弃——宁可说「没写到」，也不让模型用通用知识硬凑；</li>
+  <li><b>按课程隔离检索</b>：RetrievalRequest 支持指定 collection，调用方按 courseId 查出对应库，只在这个库里召回；不做「没命中回落全库」——那等于隔离失效；</li>
+  <li><b>不追求端到端生成</b>：所有关键输出（题目、引用）都经过程序校验，模型只做单步。</li>
+</ol>
+
+<h3>3.3 多模态：拍照问课件</h3>
+<p>视觉链路基于百炼 <b>qwen3-vl-plus</b>（视觉语言模型）：用户选图（≤10MB）→ 视觉模型识图 → 与本课资料检索结果交叉 → 可信度分级回答。图片不落库、不进题库，仅在单次请求内使用，隐私优先；视觉模型候选带兜底（qwen3-vl-plus / qwen-vl-ocr），配置热加载、无需重启；回答沿用同一套可信度分级。</p>
+
+<h3>3.4 Agent 与工具调用</h3>
+<p>主 Agent 采用 ReAct 范式，可自主决定：先检索再回答（事实性问题）、直接出题（用户明确要练习）、直接回答（纯语言任务）。工具通过 Function Calling 注册，核心工具包括课程资料检索（返回带来源的原文片段）、练习题生成（落题库并返回结构化题目）、长期记忆与技能加载。</p>
+<div class="highlight"><b>刻意收敛工具数量</b>：早期版本挂了 10 个工具（含天气、搜商品、文件读写），实测小模型选型混乱、频繁调错。精简后准确率显著提升——「能力多」不等于「好用」。</div>
+
+<h3>3.5 上下文传递的一个工程难题</h3>
+<p>Agent 的对话执行跑在框架自己的线程池上，与 Web 请求线程不是同一个，常规的 ThreadLocal 传参到这里就断了——表现为「courseId 明明传了、检索却还是全库」。解决办法是借框架自带的运行时上下文（RuntimeContext）把课程标识带过线程边界，工具执行时再取回。这个问题花了几轮才定位清楚，也是本项目在 Agent 工程化上的一点实际积累。</p>
+
+<h3>3.6 出题的确定性设计</h3>
+<pre>检索本课资料 → 一次生成（JSON）→ 程序规范化 → 落库
+      ↓ 答案与选项对齐校验（对不齐的题直接丢弃）
+      ↓ 选项顺序打散（模型极爱把正确答案放第一个，不洗的话点 A 就全对）</pre>
+<p>模型给的 answer 极不稳定（同一批里既有「A」也有「B选项」），必须由程序对齐成选项原文，否则判分就是错的。</p>
+
+<h2 class="page-break">四、关键技术与实现</h2>
+
+<h3>4.1 技术栈</h3>
+<table>
+  <tr><th>层次</th><th>技术</th></tr>
+  <tr><td>前端</td><td>uni-app + Vue 3（H5），自研流式渲染、Markdown 渲染与答题卡组件</td></tr>
+  <tr><td>业务后端</td><td>Spring Boot 3.2、Spring Data JPA、MySQL 8、Spring Security + JWT</td></tr>
+  <tr><td>AI 能力层</td><td>Spring Boot 3.2、MyBatis-Plus、PostgreSQL + PGVector、Redis、RocketMQ</td></tr>
+  <tr><td>大模型</td><td>阿里云百炼 qwen-plus（对话 / 出题）、qwen3-vl-plus（视觉）、text-embedding-v4（向量）</td></tr>
+  <tr><td>文档解析</td><td>Apache POI（Word/PPT）、PDFBox、Tika</td></tr>
+</table>
+
+<h3>4.2 几个关键实现</h3>
+<ol>
+  <li><b>SSE 流式透传</b>：前端 fetch + ReadableStream 逐帧渲染；后端边读边 flush 转发避免整段缓冲；Content-Type 先判再解析，兼容「流已开始」与「JSON 错误」两种响应；</li>
+  <li><b>流式滚动跟随</b>：生成期间滚动视图小步钉底跟随内容增长，经滚动位置采样验证单调无回退；</li>
+  <li><b>文档自动入库</b>：上传后异步触发解析 → 切块 → 嵌入 → 写向量库，失败只记日志不影响上传——AI 索引是增强而非前置条件；</li>
+  <li><b>文件类型安全</b>：上传白名单 + MIME 预检，拒绝 HTML/SVG 等可在同源执行的类型防存储型 XSS；API 密钥不入仓库，全部环境变量注入；</li>
+  <li><b>按需建库</b>：课程第一次有资料时才建向量库，避免十几门课产生一堆空集合；</li>
+  <li><b>会话本地持久化</b>：对话按课程维度存本地，重进接着聊；服务端会话同步保留，上下文不断。</li>
+</ol>
+
+<h2 class="page-break">五、项目相关图片</h2>
+<p>以下均为手机浏览器的实际运行截图。</p>
+
+<figure><img src="D:/classshare/classshare/docs/mockups/实拍-首页.png" width="240" height="519"><figcaption>图 1　首页：课程卡片、顶部提示与下拉唤出 AI 助教</figcaption></figure>
+
+<figure><img src="D:/classshare/classshare/docs/mockups/实拍-AI对话.png" width="240" height="515"><figcaption>图 2　AI 助教：逐字流式输出，结论标注出处（《第3章 索引与查询优化.txt》· 第1段）</figcaption></figure>
+
+<figure><img src="D:/classshare/classshare/docs/mockups/实拍-公式问答.png" width="240" height="508"><figcaption>图 3　课程隔离与公式排版：本课资料没有的内容会明确说明并标注为通用知识</figcaption></figure>
+
+<figure><img src="D:/classshare/classshare/docs/mockups/实拍-拍照问课件.png" width="240" height="513"><figcaption>图 4　拍照问课件：上传图片后提问，AI 先读懂图片内容再作答</figcaption></figure>
+
+<figure><img src="D:/classshare/classshare/docs/mockups/实拍-答题卡.png" width="240" height="512"><figcaption>图 5　出题结果渲染为可点选判分的答题卡，标题只保留范围，标注「基于课程资料」</figcaption></figure>
+
+<figure><img src="D:/classshare/classshare/docs/mockups/实拍-课表.png" width="240" height="514"><figcaption>图 6　个人课表：按周翻阅，今日列高亮，可一键回到本周</figcaption></figure>
+
+<h2>六、项目之前是否发表过或获奖</h2>
+<p><b>否。</b>本项目为本次参赛首次完整实现，此前未公开发表、未参加其他赛事、未获奖。</p>
+
+<h2>七、是否在已有项目基础上优化</h2>
+<p><b>需要说明</b>：本项目的 <b>AI 能力层</b>在开源项目基础上做了二次开发与改造，具体如下。前端应用、业务流程、数据模型、课程隔离、可信度分级、答题卡交互等均为自主实现。</p>
+
+<h3>7.1 使用的开源基础</h3>
+<p>AI 能力层基于开源项目 <b>ragent</b>（Apache 2.0）的 RAG 与 Agent 框架起步。</p>
+
+<h3>7.2 自主改造的部分</h3>
+<table>
+  <tr><th>模块</th><th>改造内容</th></tr>
+  <tr><td>对外接口</td><td>新增 /open/v1/** 服务间接口（对话、出题、建库、文档入库、视觉问答），原文只有用户态登录接口，无法被业务系统调用</td></tr>
+  <tr><td>用户体系对接</td><td>内部账号按 cs:openid 的格式首次调用自动创建，外部账号禁止密码登录；解决两套认证体系（JWT / Sa-Token）不兼容的问题</td></tr>
+  <tr><td>课程级隔离</td><td>新增 t_course_kb_binding 映射表与按课程收窄检索范围的机制；原框架为全库检索</td></tr>
+  <tr><td>多模态</td><td>新增 vision-chat 视觉问答接口与多模态模型候选管理（配置热加载、候选兜底）</td></tr>
+  <tr><td>出题链路</td><td>出题扩展为独立服务：结构化输出、程序规范化、选项打乱、来源标注、题库落库与归属隔离；出题指令支持「文档意图」直接产出可下载文档</td></tr>
+  <tr><td>可信度分级</td><td>新增「资料命中 / 部分覆盖 / 全无命中」三档界面语义与降级标注，原框架会直接用通用知识回答且不声明</td></tr>
+  <tr><td>业务应用</td><td>课程、资料、讨论、课表导入、教师认证等业务系统为自主开发；AI 对话页、答题卡组件、流式渲染均为自研</td></tr>
+</table>
+
+<h3>7.3 近期优化过程（提交记录见开源仓库）</h3>
+<ol>
+  <li><b>多模态解锁</b>：百炼开通视觉模型权限后，当天完成 VLM 配置切换与拍照问课件全链路联调；</li>
+  <li><b>对话体验</b>：输入框支持多行与自动增高；流式跟随滚动重写，经滚动位置采样验证平滑无回跳；</li>
+  <li><b>会话管理</b>：对话按课程持久化，重进接着聊；新增一键清空；</li>
+  <li><b>课程切换</b>：AI 页内底部弹层就地切换课程，每个课程独立保留对话；</li>
+  <li><b>视觉细节</b>：全站列表分割线统一（修复亚像素遮盖导致的时有时无）、品牌眉标对齐、悬浮按钮遮挡修复；</li>
+  <li><b>AI 个性化</b>：新增「AI 记住的我」记忆卡（长期记忆可视化 + 可删可控）与首页动态下拉提示；课表页新增「回到本周」快捷按钮。</li>
+</ol>
+
+<h2>八、团队成长与收获</h2>
+<p>从「一个想法」到「能跑、能答、能出题、带出处」的完整产品，团队在三方面的收获最实在：</p>
+<ol>
+  <li><b>全栈落地能力</b>：第一次独立打通前端（uni-app / Vue 3）、业务后端（Spring Boot）、AI 能力层（RAG + Agent）与多模态链路，把课堂知识真正变成可交付的系统；</li>
+  <li><b>AI 应用工程化的认知</b>：真切体会到「能力多 ≠ 好用」——早期挂 10 个工具时小模型选型混乱、频繁调错，收敛后准确率明显提升；也更清楚什么时候该让模型生成、什么时候必须用程序兜底（如判分、选项对齐），关键输出一律经程序校验；</li>
+  <li><b>协作与工程素养</b>：三人分工（前端 / 后端 / AI 层）配合两位指导教师，完整经历了需求拆解、联调、修 bug、写文档、做演示的软件生命周期，对「需求—实现—验证」的闭环有了切身体会。</li>
+</ol>
+<p>【待补充：三位同学各自的具体收获与感悟，建议每人 1–2 句真实表述。】</p>
+
+<h2>九、商业价值与社会应用前景</h2>
+<p>产品解决的问题在所有高校都普遍存在——「资料在但找不到、找到了看不懂、看懂了没练」的复习断点并非个例，因此形态具备可复制性：</p>
+<ol>
+  <li><b>应用前景</b>：可在校内部署（私有化，课程资料不出校）；也可 SaaS 化服务多校；还能与教务系统、网课平台对接，自动导入课表与课件；</li>
+  <li><b>社会价值</b>：降低「有没有人可问」带来的学习信息差，让高质量答疑不再依赖教师 24 小时在线；资料本地化、图片不落库的设计优先保护学生隐私；</li>
+  <li><b>商业可能</b>：以 B 端向高校、培训机构授权私有化部署为主，叠加 AI 出题、个性化复习路径等增值能力，形成可持续的服务模式。</li>
+</ol>
+<p>【待补充：如有真实用户调研、试点班级或合作意向，可在此补充，增强说服力。】</p>
+
+<h2>附：项目运行环境</h2>
+<table>
+  <tr><th>组件</th><th>版本</th></tr>
+  <tr><td>JDK</td><td>17+</td></tr>
+  <tr><td>Node.js</td><td>18+</td></tr>
+  <tr><td>MySQL</td><td>8.0+</td></tr>
+  <tr><td>PostgreSQL</td><td>14+（含 pgvector）</td></tr>
+  <tr><td>Redis</td><td>6+</td></tr>
+  <tr><td>大模型</td><td>阿里云百炼 API Key（对话 / 视觉 / 向量）</td></tr>
+</table>
+<p>完整部署步骤与全部环境变量见开源仓库 README.md 与 .env.example。</p>
+
+</body>
+</html>

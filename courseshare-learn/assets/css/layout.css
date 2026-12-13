@@ -1,0 +1,177 @@
+/* 布局层：只负责位置、尺寸、栅格，不写视觉细节 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 99;
+}
+
+.skip-link:focus {
+  left: var(--space-4);
+  top: var(--space-4);
+}
+
+/* 顶栏 */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: var(--header-h);
+  padding: 0 var(--space-5);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: 0 0 auto;
+}
+
+.brand-text {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+
+.source-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* 主体两栏 */
+.app-body {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  gap: var(--space-6);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-6) var(--space-7);
+  align-items: start;
+}
+
+.outline-panel {
+  position: sticky;
+  top: calc(var(--header-h) + var(--space-4));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-height: calc(100vh - var(--header-h) - var(--space-6));
+  overflow-y: auto;
+  padding-right: var(--space-1);
+}
+
+.stage {
+  max-width: var(--content-max);
+  width: 100%;
+  min-width: 0;
+  outline: none;
+}
+
+.stage-loading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-6);
+}
+
+/* 复习浮层 */
+.review-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow-y: auto;
+  padding: var(--space-6);
+}
+
+.review-overlay[hidden] {
+  display: none;
+}
+
+.review-head {
+  max-width: 1080px;
+  margin: 0 auto var(--space-5);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.review-head h2 {
+  grid-column: 1;
+  margin: 0;
+}
+
+.review-head .hint {
+  grid-column: 1;
+  margin: 0;
+}
+
+.review-head .btn {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.review-deck {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-4);
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+/* 窄屏：单栏 */
+@media (max-width: 900px) {
+  .app-body {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-4);
+  }
+
+  .outline-panel {
+    position: static;
+    max-height: none;
+    order: 2;
+  }
+
+  .stage {
+    order: 1;
+  }
+
+  .app-header {
+    height: auto;
+    padding: var(--space-3) var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  .source-bar {
+    justify-content: flex-start;
+  }
+}

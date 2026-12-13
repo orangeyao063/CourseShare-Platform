@@ -1,0 +1,89 @@
+/* CourseShare 设计令牌层（uni-app / H5 版）
+ * 与小程序 tokens.wxss 完全一致：浅色=编辑部原配色，深色=编辑部暖调暗色。
+ * 同时挂在 :root 与 page 上，保证 H5 与各端都能取到变量。
+ */
+
+:root,
+page {
+  --cs-page-bg: #F6F3EC;
+  --cs-surface: #FFFFFF;
+  --cs-surface-subtle: #FAF7F0;
+  --cs-fill: #EDF1EC;
+  --cs-fill-hover: #E3E9E2;
+  --cs-border: #D8D0C3;
+  --cs-border-subtle: rgba(23, 63, 53, .07);
+  --cs-border-card: rgba(23, 63, 53, .06);
+  --cs-label: #16241D;
+  --cs-body: #425248;
+  --cs-label-2: #6A776F;
+  --cs-brand-fill: #173F35;
+  --cs-brand-fill-gradient: linear-gradient(135deg, #1C4D41 0%, #13352C 100%);
+  --cs-brand-text: #173F35;
+  --cs-brand-soft: #4E745F;
+  --cs-brand-wash: rgba(23, 63, 53, .08);
+  --cs-brand-line: rgba(23, 63, 53, .22);
+  /* 轻量动作按钮（如「新建专题」）：浅色=纸白底，深色=绿雾底 */
+  --cs-action-bg: #FFFFFF;
+  --cs-action-line: rgba(23, 63, 53, .20);
+  --cs-on-brand: #FFFFFF;
+  --cs-accent: #C8972E;
+  --cs-accent-text: #8C6712;
+  --cs-accent-wash: rgba(200, 151, 46, .12);
+  --cs-danger: #B4463A;
+  --cs-danger-soft: #F9EBE8;
+  --cs-ok: #2E7D56;
+  --cs-ok-soft: #E8F5EE;
+  --cs-ok-text: #1B5E3C;
+  --cs-scrim: rgba(18, 30, 24, .48);
+  /* 阴影层级：更加细腻、高质感的层次投影 */
+  --cs-shadow-xs: 0 1px 2px rgba(23, 63, 53, .04);
+  --cs-shadow-sm: 0 2px 8px rgba(23, 63, 53, .05);
+  --cs-shadow-md: 0 6px 18px rgba(23, 63, 53, .07);
+  --cs-shadow-lg: 0 12px 32px rgba(23, 63, 53, .10);
+  --cs-shadow-brand: 0 4px 16px rgba(23, 63, 53, .22);
+  /* 动效曲线 */
+  --cs-transition-fast: 180ms cubic-bezier(.22, .61, .36, 1);
+  --cs-transition-normal: 280ms cubic-bezier(.22, .61, .36, 1);
+  --cs-transition-slow: 400ms cubic-bezier(.22, .61, .36, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root,
+  page {
+    --cs-page-bg: #141D18;
+    --cs-surface: #1C2721;
+    --cs-surface-subtle: #222F28;
+    --cs-fill: #26332C;
+    --cs-fill-hover: #2F3E36;
+    --cs-border: #3A4A42;
+    --cs-border-subtle: rgba(255, 255, 255, .06);
+    --cs-border-card: rgba(255, 255, 255, .05);
+    --cs-label: #F2EFE7;
+    --cs-body: #C4CFC8;
+    --cs-label-2: #9BA9A2;
+    --cs-brand-fill: #2E6B58;
+    --cs-brand-fill-gradient: linear-gradient(135deg, #357B65 0%, #255848 100%);
+    --cs-brand-text: #7FBFA5;
+    --cs-brand-soft: #5E9B84;
+    --cs-brand-wash: rgba(94, 155, 132, .16);
+    --cs-brand-line: rgba(127, 191, 165, .38);
+    --cs-action-bg: rgba(94, 155, 132, .14);
+    --cs-action-line: rgba(127, 191, 165, .36);
+    --cs-on-brand: #F2EFE7;
+    --cs-accent: #E0BE63;
+    --cs-accent-text: #E0BE63;
+    --cs-accent-wash: rgba(224, 190, 99, .16);
+    --cs-danger: #D98A7D;
+    --cs-danger-soft: #3A2724;
+    --cs-ok: #52B788;
+    --cs-ok-soft: #1E372A;
+    --cs-ok-text: #74D8A7;
+    --cs-scrim: rgba(0, 0, 0, .68);
+    /* 阴影（暗色模式：更深的投影与柔光） */
+    --cs-shadow-xs: 0 1px 2px rgba(0, 0, 0, .20);
+    --cs-shadow-sm: 0 2px 8px rgba(0, 0, 0, .25);
+    --cs-shadow-md: 0 6px 18px rgba(0, 0, 0, .32);
+    --cs-shadow-lg: 0 12px 32px rgba(0, 0, 0, .42);
+    --cs-shadow-brand: 0 4px 16px rgba(46, 107, 88, .35);
+  }
+}

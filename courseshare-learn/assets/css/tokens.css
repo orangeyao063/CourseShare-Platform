@@ -1,0 +1,47 @@
+/* 设计令牌：对齐课享品牌色（墨绿 / 金 / 米白） */
+:root {
+  --ink: #173F35;
+  --ink-soft: #1F4E42;
+  --ink-line: #2C6354;
+  --gold: #C8972E;
+  --gold-soft: #F2E3BE;
+  --paper: #F7F4EE;
+  --paper-raised: #FFFDF8;
+  --line: #E4DED1;
+  --line-strong: #D2C9B6;
+
+  --text: #22312C;
+  --text-2: #5C6B65;
+  --text-3: #8A968F;
+
+  --ok: #2E7D5B;
+  --ok-bg: #E8F3ED;
+  --bad: #B23A32;
+  --bad-bg: #FBEAE8;
+  --warn: #A9761C;
+  --warn-bg: #FBF1DC;
+  --info: #2F5D8C;
+  --info-bg: #E9F0F7;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  --shadow-card: 0 1px 2px rgba(23, 63, 53, 0.04), 0 8px 24px rgba(23, 63, 53, 0.05);
+  --shadow-float: 0 12px 32px rgba(23, 63, 53, 0.14);
+
+  --header-h: 64px;
+  --sidebar-w: 268px;
+  --content-max: 780px;
+}

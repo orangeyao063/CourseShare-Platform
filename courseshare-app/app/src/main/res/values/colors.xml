@@ -1,0 +1,10 @@
+﻿<resources>
+    <color name="primary">#173F35</color>
+    <color name="primary_dark">#102E27</color>
+    <color name="accent">#C8972E</color>
+    <color name="page_bg">#F6F3EC</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_primary">#16241D</color>
+    <color name="text_secondary">#6A776F</color>
+    <color name="ic_launcher_background">#173F35</color>
+</resources>

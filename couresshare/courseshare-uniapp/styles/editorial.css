@@ -1,0 +1,253 @@
+/* CourseShare 共享语义样式层（uni-app / H5 版，对应小程序 editorial.wxss）
+ * 结构来自 iOS：分组背景 + 无边框卡片 + 1rpx 缩进分隔线 + 大圆角 + 排版阶梯。
+ * 气质来自校园编辑部：墨绿/麦金配色，以及宋体在「分组栏目标题」上的点缓。
+ * 颜色只引 tokens.css 的变量，不写死色值。
+ */
+
+.cs-page {
+  min-height: 100vh;
+  padding: 32rpx;
+  background: var(--cs-page-bg);
+  color: var(--cs-label);
+}
+
+.cs-brand-bar {
+  display: none;
+}
+
+/* 自定义导航（全站 navigationStyle: custom）：安全区 + 返回按钮，不再使用系统导航条 */
+.cs-nav {
+  padding-top: env(safe-area-inset-top);
+  box-sizing: border-box;
+}
+
+.cs-nav-bar {
+  display: flex;
+  height: 88rpx;
+  align-items: center;
+  gap: 16rpx;
+  padding: 0 24rpx;
+}
+
+.cs-nav-back {
+  display: flex;
+  width: 72rpx;
+  height: 72rpx;
+  flex: 0 0 72rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--cs-surface);
+  border: 1rpx solid var(--cs-border-subtle, rgba(23, 63, 53, .08));
+  box-shadow: var(--cs-shadow-xs, 0 1px 3px rgba(23, 63, 53, .04));
+  transition: background var(--cs-transition-fast, 180ms ease),
+              transform var(--cs-transition-fast, 180ms ease),
+              border-color var(--cs-transition-fast, 180ms ease);
+}
+
+.cs-nav-back:active {
+  transform: scale(.92);
+  background: var(--cs-fill);
+}
+
+.cs-nav-back-hover {
+  background: var(--cs-fill);
+  border-color: var(--cs-brand-line);
+}
+
+.cs-nav-arrow {
+  width: 16rpx;
+  height: 16rpx;
+  margin-left: 6rpx;
+  border-left: 3rpx solid var(--cs-brand-text);
+  border-bottom: 3rpx solid var(--cs-brand-text);
+  transform: rotate(45deg);
+}
+
+.cs-nav-title {
+  color: var(--cs-label);
+  font-size: 32rpx;
+  font-weight: 700;
+  letter-spacing: .5rpx;
+}
+
+/* .page-shell 自带 32rpx 内边距，让返回按钮仍贴左侧 */
+.page-shell > .cs-nav {
+  margin-left: -32rpx;
+  margin-right: -32rpx;
+}
+
+.cs-page-title,
+.cs-course-title {
+  color: var(--cs-label);
+  font-weight: 700;
+  letter-spacing: -0.5rpx;
+}
+
+.cs-page-title { font-size: 48rpx; line-height: 1.25; }
+.cs-course-title { font-size: 40rpx; line-height: 1.3; }
+
+.cs-section-title {
+  color: var(--cs-brand-text);
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  font-size: 32rpx;
+  font-weight: 700;
+  letter-spacing: 0.5rpx;
+}
+
+.cs-paper {
+  border: 1rpx solid var(--cs-border-card, rgba(23, 63, 53, .06));
+  border-radius: 24rpx;
+  background: var(--cs-surface);
+  box-shadow: var(--cs-shadow-sm, 0 2px 8px rgba(23, 63, 53, .05));
+  transition: box-shadow var(--cs-transition-normal, 280ms cubic-bezier(.22,.61,.36,1)),
+              transform var(--cs-transition-normal, 280ms cubic-bezier(.22,.61,.36,1)),
+              border-color var(--cs-transition-normal, 280ms ease);
+}
+
+.cs-paper:active {
+  transform: translateY(1rpx);
+  box-shadow: var(--cs-shadow-xs, 0 1px 2px rgba(23, 63, 53, .04));
+}
+
+.cs-sage {
+  border: 1rpx solid var(--cs-border-subtle, rgba(23, 63, 53, .06));
+  border-radius: 22rpx;
+  background: var(--cs-fill);
+}
+
+.cs-file-mark {
+  display: flex;
+  width: 80rpx;
+  height: 80rpx;
+  flex: 0 0 80rpx;
+  align-items: center;
+  justify-content: center;
+  border: 1rpx solid var(--cs-brand-line, rgba(23, 63, 53, .16));
+  border-radius: 20rpx;
+  background: var(--cs-fill);
+  color: var(--cs-brand-text);
+  font-size: 22rpx;
+  font-weight: 700;
+  letter-spacing: 0.5rpx;
+  box-shadow: var(--cs-shadow-xs, 0 1px 2px rgba(23, 63, 53, .04));
+}
+
+.cs-field {
+  border: 1rpx solid var(--cs-border-subtle, rgba(23, 63, 53, .08));
+  border-radius: 20rpx;
+  background: var(--cs-fill);
+  transition: box-shadow var(--cs-transition-fast, 180ms ease),
+              border-color var(--cs-transition-fast, 180ms ease),
+              background var(--cs-transition-fast, 180ms ease);
+  outline: 2rpx solid transparent;
+  outline-offset: -2rpx;
+}
+
+.cs-field:focus-within {
+  background: var(--cs-surface);
+  border-color: var(--cs-brand-soft);
+  box-shadow: 0 0 0 4rpx var(--cs-brand-wash);
+}
+
+.cs-action-primary {
+  border-radius: 24rpx;
+  background: var(--cs-brand-fill-gradient, var(--cs-brand-fill));
+  color: var(--cs-on-brand);
+  box-shadow: var(--cs-shadow-brand, 0 4px 14px rgba(23, 63, 53, .20));
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  transition: transform var(--cs-transition-fast, 180ms ease),
+              box-shadow var(--cs-transition-fast, 180ms ease),
+              opacity var(--cs-transition-fast, 180ms ease);
+}
+
+.cs-action-primary:active {
+  transform: scale(.97);
+  box-shadow: var(--cs-shadow-xs, 0 1px 3px rgba(23, 63, 53, .10));
+}
+
+.cs-action-secondary {
+  border: 1rpx solid var(--cs-border-subtle, rgba(23, 63, 53, .10));
+  border-radius: 24rpx;
+  background: var(--cs-fill);
+  color: var(--cs-brand-text);
+  font-weight: 600;
+  transition: background var(--cs-transition-fast, 180ms ease),
+              transform var(--cs-transition-fast, 180ms ease);
+}
+
+.cs-action-secondary:active {
+  background: var(--cs-fill-hover, #DFE6DE);
+  transform: scale(.98);
+}
+
+.cs-action-danger {
+  color: var(--cs-danger);
+  background: var(--cs-danger-soft);
+}
+
+.cs-state-loading,
+.cs-state-empty,
+.cs-state-error,
+.cs-state-denied {
+  padding: 64rpx 32rpx;
+  border-top: 0;
+  color: var(--cs-label-2);
+  font-size: 26rpx;
+  text-align: center;
+}
+
+.cs-editorial-row {
+  position: relative;
+  background: var(--cs-surface);
+  transition: background var(--cs-transition-fast, 180ms ease);
+}
+
+.cs-editorial-row:active {
+  background: var(--cs-fill);
+}
+
+.cs-editorial-row::after {
+  position: absolute;
+  right: 24rpx;
+  bottom: 0;
+  left: 24rpx;
+  height: 1rpx;
+  z-index: 1;
+  background: var(--cs-border-subtle, rgba(23, 63, 53, .08));
+  content: '';
+}
+
+.cs-paper > .cs-editorial-row:last-child::after { display: none; }
+
+.cs-status-edge {
+  border-left: 6rpx solid var(--cs-accent);
+  box-shadow: var(--cs-shadow-xs);
+}
+
+.cs-danger-edge {
+  border-left: 6rpx solid var(--cs-danger);
+  box-shadow: var(--cs-shadow-xs);
+}
+
+.cs-dialog {
+  border-radius: 32rpx;
+  box-shadow: var(--cs-shadow-lg);
+  border: 1rpx solid var(--cs-border-card);
+}
+
+.cs-layer-card {
+  border-radius: 32rpx;
+  box-shadow: var(--cs-shadow-lg);
+  border: 1rpx solid var(--cs-border-card);
+}
+
+.cs-tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999rpx;
+  padding: 6rpx 16rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+}

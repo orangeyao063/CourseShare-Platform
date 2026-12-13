@@ -1,0 +1,10 @@
+{
+  "name": "courseshare-learn",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "课享交互学习页：根据课程资料或已有知识库生成可交互学习页",
+  "scripts": {
+    "start": "node server/proxy.mjs"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "pages": [
+    { "path": "pages/welcome/welcome", "style": { "navigationBarTitleText": "课享", "navigationStyle": "custom" } },
+    { "path": "pages/index/index", "style": { "navigationBarTitleText": "课享", "navigationStyle": "custom" } },
+    { "path": "pages/discover/discover", "style": { "navigationBarTitleText": "发现", "navigationStyle": "custom" } },
+    { "path": "pages/course/courseDetail", "style": { "navigationBarTitleText": "课程详情" } },
+    { "path": "pages/ai/chat", "style": { "navigationBarTitleText": "AI 助教", "navigationStyle": "custom" } },
+    { "path": "pages/discussion-detail/discussion-detail", "style": { "navigationBarTitleText": "讨论" } },
+    { "path": "pages/countdown/countdown", "style": { "navigationBarTitleText": "考试倒计时" } },
+    { "path": "pages/teacher-auth/teacher-auth", "style": { "navigationBarTitleText": "教师认证" } },
+    { "path": "pages/favorites/favorites", "style": { "navigationBarTitleText": "我的收藏" } },
+    { "path": "pages/wrong-book/wrong-book", "style": { "navigationBarTitleText": "错题本" } },
+    { "path": "pages/school-import/school-import", "style": { "navigationBarTitleText": "我的课表", "navigationStyle": "custom" } },
+    { "path": "pages/upload/upload", "style": { "navigationBarTitleText": "上传资料" } },
+    { "path": "pages/records/records", "style": { "navigationBarTitleText": "下载记录" } },
+    { "path": "pages/mine/mine", "style": { "navigationBarTitleText": "我的", "navigationStyle": "custom" } },
+    { "path": "pages/my-reports/my-reports", "style": { "navigationBarTitleText": "我的举报" } },
+    { "path": "pages/profile-edit/profile-edit", "style": { "navigationBarTitleText": "编辑资料" } },
+    { "path": "pages/feedback/feedback", "style": { "navigationBarTitleText": "意见反馈" } }
+  ],
+  "globalStyle": {
+    "navigationStyle": "custom",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "CourseShare",
+    "navigationBarBackgroundColor": "#F5F0E6",
+    "backgroundColor": "#F5F0E6"
+  },
+  "tabBar": {
+    "color": "#68746D",
+    "selectedColor": "#173F35",
+    "backgroundColor": "#FFFAF0",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "static/tabbar/home-normal.png",
+        "selectedIconPath": "static/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/school-import/school-import",
+        "text": "课表",
+        "iconPath": "static/tabbar/schedule-normal.png",
+        "selectedIconPath": "static/tabbar/schedule-active.png"
+      },
+      {
+        "pagePath": "pages/discover/discover",
+        "text": "发现",
+        "iconPath": "static/tabbar/discover-normal.png",
+        "selectedIconPath": "static/tabbar/discover-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "static/tabbar/mine-normal.png",
+        "selectedIconPath": "static/tabbar/mine-active.png"
+      }
+    ]
+  }
+}

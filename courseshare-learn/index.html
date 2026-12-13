@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>课享 · 交互学习页</title>
+<meta name="description" content="根据课程资料或已有知识库，生成可交互的沉浸式学习页。" />
+<link rel="stylesheet" href="assets/css/tokens.css" />
+<link rel="stylesheet" href="assets/css/layout.css" />
+<link rel="stylesheet" href="assets/css/components.css" />
+</head>
+<body>
+<a class="skip-link" href="#stage">跳到正文</a>
+
+<header class="app-header">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text">
+      <strong>课享</strong>
+      <em>交互学习页</em>
+    </span>
+  </div>
+
+  <div class="source-bar">
+    <label class="field field-inline">
+      <span>课程 ID</span>
+      <input id="course-id" type="text" placeholder="可留空" autocomplete="off" spellcheck="false" />
+    </label>
+    <button id="btn-upload" class="btn btn-ghost" type="button">上传资料</button>
+    <input id="file-input" type="file" accept=".md,.markdown,.txt,.pdf,.docx,.pptx" hidden />
+    <button id="btn-build" class="btn btn-primary" type="button">生成学习页</button>
+    <span id="conn-state" class="badge badge-muted" title="当前数据来源">离线样例</span>
+    <button id="btn-history" class="btn btn-ghost" type="button">历史</button>
+    <button id="btn-settings" class="btn btn-ghost" type="button">连接</button>
+  </div>
+</header>
+
+<div class="app-body">
+  <aside class="outline-panel" aria-label="学习大纲">
+    <div class="progress-block">
+      <div class="progress-head">
+        <span>学习进度</span>
+        <strong id="progress-text">0%</strong>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
+        <div id="progress-bar" class="progress-fill"></div>
+      </div>
+      <p class="progress-note" id="progress-note">读完全部小节自动记录</p>
+    </div>
+
+    <nav id="outline" class="outline-nav" aria-label="小节导航"></nav>
+
+    <div class="outline-foot">
+      <button id="btn-review" class="btn btn-ghost btn-block" type="button">复习模式</button>
+      <button id="btn-export" class="btn btn-ghost btn-block" type="button">导出单文件</button>
+    </div>
+  </aside>
+
+  <main id="stage" class="stage" tabindex="-1">
+    <div id="stage-loading" class="stage-loading">
+      <span class="spinner" aria-hidden="true"></span>
+      <p>正在读取学习包…</p>
+    </div>
+  </main>
+</div>
+
+<div id="review-overlay" class="review-overlay" hidden>
+  <div class="review-head">
+    <h2>复习模式</h2>
+    <p class="hint">点击卡片翻面，先回想再看答案。</p>
+    <button id="btn-review-close" class="btn btn-ghost" type="button">退出</button>
+  </div>
+  <div id="review-deck" class="review-deck"></div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<dialog id="settings-dialog" class="dialog">
+  <form method="dialog" class="dialog-body">
+    <h2>连接本地 Agent</h2>
+    <p class="hint">默认走同源代理 <code>/open/v1</code>，由 <code>server/proxy.mjs</code> 注入 AppKey，浏览器不接触密钥。</p>
+    <label class="field">
+      <span>接口前缀</span>
+      <input id="set-base" type="text" value="/open/v1" spellcheck="false" />
+    </label>
+    <label class="field">
+      <span>AppKey（仅在直连 9090 时填写）</span>
+      <input id="set-key" type="password" placeholder="留空则交给代理" autocomplete="off" />
+    </label>
+    <label class="field">
+      <span>终端用户标识</span>
+      <input id="set-user" type="text" value="learn-ui" spellcheck="false" />
+    </label>
+    <div class="dialog-actions">
+      <button value="cancel" class="btn btn-ghost" type="submit">取消</button>
+      <button id="btn-save-settings" value="save" class="btn btn-primary" type="submit">保存</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="history-dialog" class="dialog dialog-wide">
+  <div class="dialog-body">
+    <h2>已保存的学习页</h2>
+    <p class="hint">存放在本机 <code>data/packs/</code>，刷新页面或换标签页都能重新打开；地址栏里的 <code>#pack=</code> 链接可以直接分享。</p>
+    <ul id="history-list" class="history-list"></ul>
+    <div class="dialog-actions">
+      <button id="btn-history-close" class="btn btn-ghost" type="button">关闭</button>
+    </div>
+  </div>
+</dialog>
+
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

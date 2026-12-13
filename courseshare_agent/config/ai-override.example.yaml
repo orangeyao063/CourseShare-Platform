@@ -1,0 +1,19 @@
+# 可选覆盖文件。复制为 config/ai-override.yaml 后，从仓库根目录启动 Agent。
+# ai.* 的 Map 按键合并，列表整体替换。替换 chat.candidates 时请同步检查各档位的候选 ID。
+# 「系统配置 → 模型服务」可重载 ai.*。Agent 主模型在启动时读取配置，修改后须重启。
+
+ai:
+  providers:
+    bailian:
+      api-key: ${BAILIAN_API_KEY:${DASHSCOPE_API_KEY:}}
+      # 使用其他百炼地域或工作空间时，可覆盖 url。
+      # url: https://<workspace-id>.cn-beijing.maas.aliyuncs.com
+
+    # 接入其他 OpenAI 兼容服务时，取消下方注释并设置相应环境变量。
+    # Agent 主对话需设置 RAGENT_AGENT_CHAT_PROVIDER=third-party、
+    # RAGENT_AGENT_CHAT_MODEL=<供应商模型名>，所选模型需支持流式输出和工具调用。
+    # third-party:
+    #   url: ${THIRD_PARTY_AI_BASE_URL}
+    #   api-key: ${THIRD_PARTY_AI_API_KEY}
+    #   endpoints:
+    #     chat: /v1/chat/completions

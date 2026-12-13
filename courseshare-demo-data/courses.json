@@ -1,0 +1,189 @@
+[
+  {
+    "id": "course-seed-001",
+    "name": "数据结构与算法",
+    "description": "演示讲义和练习：栈、队列与图搜索",
+    "notes": [
+      {
+        "filename": "栈、队列与图搜索-演示讲义.md",
+        "path": "notes/course-seed-001-lecture.md",
+        "title": "栈、队列与图搜索｜演示讲义"
+      },
+      {
+        "filename": "用队列实现广度优先搜索-演示练习.md",
+        "path": "notes/course-seed-001-exercise.md",
+        "title": "用队列实现广度优先搜索｜演示练习"
+      }
+    ]
+  },
+  {
+    "id": "course-seed-002",
+    "name": "数据库系统原理",
+    "description": "演示讲义和练习：关系查询、索引与事务",
+    "notes": [
+      {
+        "filename": "关系查询、索引与事务-演示讲义.md",
+        "path": "notes/course-seed-002-lecture.md",
+        "title": "关系查询、索引与事务｜演示讲义"
+      },
+      {
+        "filename": "选课查询和并发占位-演示练习.md",
+        "path": "notes/course-seed-002-exercise.md",
+        "title": "选课查询和并发占位｜演示练习"
+      }
+    ]
+  },
+  {
+    "id": "course-seed-003",
+    "name": "软件工程导论",
+    "description": "演示讲义和练习：从需求到验收",
+    "notes": [
+      {
+        "filename": "从需求到验收-演示讲义.md",
+        "path": "notes/course-seed-003-lecture.md",
+        "title": "从需求到验收｜演示讲义"
+      },
+      {
+        "filename": "把资料检索需求写成验收标准-演示练习.md",
+        "path": "notes/course-seed-003-exercise.md",
+        "title": "把资料检索需求写成验收标准｜演示练习"
+      }
+    ]
+  },
+  {
+    "id": "course-timetable-35eb780ab3739dd7aa581085",
+    "name": "网络编程技术",
+    "description": "演示讲义和练习：TCP 字节流与消息边界",
+    "notes": [
+      {
+        "filename": "TCP 字节流与消息边界-演示讲义.md",
+        "path": "notes/course-timetable-35eb780ab3739dd7aa581085-lecture.md",
+        "title": "TCP 字节流与消息边界｜演示讲义"
+      },
+      {
+        "filename": "长度前缀协议与断连处理-演示练习.md",
+        "path": "notes/course-timetable-35eb780ab3739dd7aa581085-exercise.md",
+        "title": "长度前缀协议与断连处理｜演示练习"
+      }
+    ]
+  },
+  {
+    "id": "course-timetable-3be53b32efadcfc05e258775",
+    "name": "云计算（I）",
+    "description": "演示讲义和练习：计算、存储与网络边界",
+    "notes": [
+      {
+        "filename": "计算、存储与网络边界-演示讲义.md",
+        "path": "notes/course-timetable-3be53b32efadcfc05e258775-lecture.md",
+        "title": "计算、存储与网络边界｜演示讲义"
+      },
+      {
+        "filename": "给学习站点划分公网与私网-演示练习.md",
+        "path": "notes/course-timetable-3be53b32efadcfc05e258775-exercise.md",
+        "title": "给学习站点划分公网与私网｜演示练习"
+      }
+    ]
+  },
+  {
+    "id": "course-timetable-5ba40368ab91b21eab95d162",
+    "name": "移动应用系统开发",
+    "description": "演示讲义和练习：页面状态与网络请求",
+    "notes": [
+      {
+        "filename": "页面状态与网络请求-演示讲义.md",
+        "path": "notes/course-timetable-5ba40368ab91b21eab95d162-lecture.md",
+        "title": "页面状态与网络请求｜演示讲义"
+      },
+      {
+        "filename": "列表页的加载、失败和空状态-演示练习.md",
+        "path": "notes/course-timetable-5ba40368ab91b21eab95d162-exercise.md",
+        "title": "列表页的加载、失败和空状态｜演示练习"
+      }
+    ]
+  },
+  {
+    "id": "course-timetable-772441cb1dcf6a6b415650af",
+    "name": "形势与政策Ⅴ",
+    "description": "演示讲义和练习：时事材料的证据阅读",
+    "notes": [
+      {
+        "filename": "时事材料的证据阅读-演示讲义.md",
+        "path": "notes/course-timetable-772441cb1dcf6a6b415650af-lecture.md",
+        "title": "时事材料的证据阅读｜演示讲义"
+      },
+      {
+        "filename": "用时间线梳理一则政策案例-演示练习.md",
+        "path": "notes/course-timetable-772441cb1dcf6a6b415650af-exercise.md",
+        "title": "用时间线梳理一则政策案例｜演示练习"
+      }
+    ]
+  },
+  {
+    "id": "course-timetable-95604c8885f8f7dbd13b2863",
+    "name": "习近平新时代中国特色社会主义思想概论",
+    "description": "演示讲义和练习：概念阅读与案例分析",
+    "notes": [
+      {
+        "filename": "概念阅读与案例分析-演示讲义.md",
+        "path": "notes/course-timetable-95604c8885f8f7dbd13b2863-lecture.md",
+        "title": "概念阅读与案例分析｜演示讲义"
+      },
+      {
+        "filename": "用原文、概念和案例组织课堂笔记-演示练习.md",
+        "path": "notes/course-timetable-95604c8885f8f7dbd13b2863-exercise.md",
+        "title": "用原文、概念和案例组织课堂笔记｜演示练习"
+      }
+    ]
+  },
+  {
+    "id": "course-timetable-9c80396f453cb98e0d159408",
+    "name": "面向对象方法学与设计模式",
+    "description": "演示讲义和练习：策略模式与观察者模式",
+    "notes": [
+      {
+        "filename": "策略模式与观察者模式-演示讲义.md",
+        "path": "notes/course-timetable-9c80396f453cb98e0d159408-lecture.md",
+        "title": "策略模式与观察者模式｜演示讲义"
+      },
+      {
+        "filename": "给资料系统组织可替换行为-演示练习.md",
+        "path": "notes/course-timetable-9c80396f453cb98e0d159408-exercise.md",
+        "title": "给资料系统组织可替换行为｜演示练习"
+      }
+    ]
+  },
+  {
+    "id": "course-timetable-e0ab0981aba5c06da59128fb",
+    "name": "机器学习",
+    "description": "演示讲义和练习：数据划分和分类指标",
+    "notes": [
+      {
+        "filename": "数据划分和分类指标-演示讲义.md",
+        "path": "notes/course-timetable-e0ab0981aba5c06da59128fb-lecture.md",
+        "title": "数据划分和分类指标｜演示讲义"
+      },
+      {
+        "filename": "用混淆矩阵评估资料分类-演示练习.md",
+        "path": "notes/course-timetable-e0ab0981aba5c06da59128fb-exercise.md",
+        "title": "用混淆矩阵评估资料分类｜演示练习"
+      }
+    ]
+  },
+  {
+    "id": "course-timetable-f887fa460ff3a9cb92977ea8",
+    "name": "舞蹈鉴赏",
+    "description": "演示讲义和练习：节奏、空间与动作结构",
+    "notes": [
+      {
+        "filename": "节奏、空间与动作结构-演示讲义.md",
+        "path": "notes/course-timetable-f887fa460ff3a9cb92977ea8-lecture.md",
+        "title": "节奏、空间与动作结构｜演示讲义"
+      },
+      {
+        "filename": "用观察记录分析舞蹈片段-演示练习.md",
+        "path": "notes/course-timetable-f887fa460ff3a9cb92977ea8-exercise.md",
+        "title": "用观察记录分析舞蹈片段｜演示练习"
+      }
+    ]
+  }
+]

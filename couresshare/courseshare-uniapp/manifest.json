@@ -1,0 +1,19 @@
+{
+  "name": "CourseShare 用户端",
+  "appid": "__UNI__COURSESHARE",
+  "description": "课享用户端（UniApp H5 网页版，对接自托管 Spring Boot 后端）",
+  "versionName": "0.1.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "app-plus": {
+    "usingComponents": true,
+    "nvueStyleCompiler": "uni-app",
+    "compilerVersion": 3,
+    "splashscreen": { "alwaysShowBeforeRender": true, "waiting": true }
+  },
+  "h5": {
+    "router": { "base": "/h5/" },
+    "devServer": { "port": 8081 }
+  },
+  "vueVersion": "3"
+}

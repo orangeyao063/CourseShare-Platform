@@ -1,0 +1,51 @@
+# ===== 后端 =====
+courseshare-backend/target/
+courseshare-backend/.idea/
+target/
+*.class
+
+# ===== 前端依赖与构建产物 =====
+node_modules/
+dist/
+unpackage/
+dist_bak*/
+.shots/
+*.timestamp-*.mjs
+
+# ===== 用户上传的资料（含隐私、体积大，不入库）=====
+courseshare-backend/uploads/
+
+# ===== 环境变量 / 密钥 =====
+.env
+*.local
+
+# ===== 数据库 dump（含真实用户隐私与密码哈希，禁止入库）=====
+datebase/courseshare-data.sql
+datebase/courseshare-data-only.sql
+
+# ===== 工具 / 系统 =====
+.workbuddy/
+.DS_Store
+Thumbs.db
+
+# 根目录误传的数据 dump（含真实用户隐私与密码哈希）
+/courseshare-data.sql
+
+# ===== 本地运维/资料生成工具（含本地口令，不入库）=====
+courseshare-backend/generated-materials/
+/教学安排表.xls
+
+# ===== 本地验证产物（截图/脚本，不入库）=====
+docs/mockups/手势-*.png
+docs/mockups/验证-*.png
+docs/mockups/verify-gesture.js
+docs/mockups/verify-exercise.js
+docs/mockups/verify-picker.js
+docs/mockups/verify-history.js
+docs/mockups/verify-scope.js
+docs/mockups/.playwright-cli/
+.playwright-cli/
+/*.png
+docs/mockups/verify-scroll.js
+docs/mockups/welcome.yaml
+docs/赛道介绍-new.docx
